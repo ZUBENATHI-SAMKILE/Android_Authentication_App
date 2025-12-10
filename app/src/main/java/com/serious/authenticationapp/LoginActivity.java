@@ -29,7 +29,7 @@ public class LoginActivity extends AppCompatActivity {
         loginPassword = findViewById(R.id.loginPassword);
         loginBtn = findViewById(R.id.loginBtn);
         forgotPassword = findViewById(R.id.forgotPassword);
-        tvRegister = findViewById(R.id.tvRegister); // <-- This was missing
+        tvRegister = findViewById(R.id.tvRegister);
 
         auth = FirebaseAuth.getInstance();
 
@@ -65,6 +65,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void showForgotPasswordDialog() {
+
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Reset Password");
 

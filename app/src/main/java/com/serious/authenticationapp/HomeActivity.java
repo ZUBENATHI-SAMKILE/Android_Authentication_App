@@ -1,43 +1,50 @@
 package com.serious.authenticationapp;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.*;
+import android.widget.ImageView;
+import android.view.View;
 
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
+import com.google.android.material.navigation.NavigationView;
 
 public class HomeActivity extends AppCompatActivity {
 
-    TextView welcomeText;
-    Button logoutBtn;
-
-    FirebaseAuth auth;
+    DrawerLayout drawerLayout;
+    NavigationView navigationView;
+    ImageView menuIcon;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
 
-        welcomeText = findViewById(R.id.welcomeText);
-        logoutBtn = findViewById(R.id.logoutBtn);
+        drawerLayout = findViewById(R.id.drawerLayout);
+        navigationView =  findViewById(R.id.navigationView);
+        menuIcon = findViewById(R.id.menuIcon);
 
-        auth = FirebaseAuth.getInstance();
-        FirebaseUser user = auth.getCurrentUser();
 
-        if (user == null) {
-            startActivity(new Intent(HomeActivity.this, LoginActivity.class));
-            finish();
-        } else {
-            welcomeText.setText("Welcome, " + user.getEmail());
-        }
+        menuIcon.setOnClickListener(v ->drawerLayout.openDrawer(GravityCompat.START));
 
-        logoutBtn.setOnClickListener(v -> {
-            auth.signOut();
-            startActivity(new Intent(HomeActivity.this, LoginActivity.class));
-            finish();
+        navigationView.setNavigationItemSelectedListener(item -> {
+            int id = item.getItemId();
+
+            if (id == R.id.nav_settings) {
+                startActivity(new Intent(HomeActivity.this, SettingsActivity.class));
+            }
+            else if (id == R.id.nav_logout){
+                FirebaseAuth.getInstance().signOut();
+                startActivity(new Intent(HomeActivity.this, LoginActivity.class));
+                finish();
+            }
+            drawerLayout.closeDrawer(GravityCompat.START);
+            return true;
+
+
         });
     }
 }
